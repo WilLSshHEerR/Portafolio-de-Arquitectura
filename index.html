@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/componentes.css">
-  <link rel="stylesheet" href="css/animaciones.css">
+  <link rel="stylesheet" href="css/variables.css?v=20261127">
+  <link rel="stylesheet" href="css/base.css?v=20261127">
+  <link rel="stylesheet" href="css/componentes.css?v=20261127">
+  <link rel="stylesheet" href="css/animaciones.css?v=20261127">
   <style>
     /* Las fuentes del diseño sobrescriben el token existente, con fallbacks locales. */
     :root { --font-display: 'Cormorant Garamond', Georgia, serif; --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; }
@@ -41,12 +41,12 @@
     .header-inner { flex-wrap: wrap; padding-block: 1rem; }
     .reveal { opacity: 1; transform: none; }
   </style></noscript>
-  <script defer src="js/projects.js"></script>
-  <script defer src="js/modal.js"></script>
-  <script defer src="js/tema.js" onerror="this.dataset.missing='true'"></script>
-  <script defer src="js/personaje.js" onerror="this.dataset.missing='true'"></script>
-  <script defer src="js/animaciones.js" onload="document.documentElement.classList.add('js')" onerror="this.dataset.missing='true'"></script>
-  <script defer src="js/main.js" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/projects.js?v=20261127"></script>
+  <script defer src="js/modal.js?v=20261127"></script>
+  <script defer src="js/tema.js?v=20261127" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/personaje.js?v=20261127" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/animaciones.js?v=20261127" onload="document.documentElement.classList.add('js')" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/main.js?v=20261127" onerror="this.dataset.missing='true'"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -187,7 +187,7 @@
   <script>
     /* Funcionalidad provisional solo para los archivos opcionales que falten. */
     document.addEventListener('DOMContentLoaded', function () {
-      function missing(path) { var script = document.querySelector('script[src="' + path + '"]'); return script && script.dataset.missing === 'true'; }
+      function missing(path) { var script = document.querySelector('script[src^="' + path + '"]'); return script && script.dataset.missing === 'true'; }
       if (missing('js/main.js')) {
         var toggle = document.getElementById('nav-toggle');
         var nav = toggle.closest('.nav');
