@@ -1,0 +1,95 @@
+/* Motion is progressive and can be disabled by the operating system. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible,
+  .is-visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* JavaScript can update this length without overwriting other transforms. */
+  .hero-image img,
+  img.hero-image {
+    transform: translateY(var(--parallax-y, 0px)) scale(1.06);
+    will-change: transform;
+  }
+
+  .character-svg,
+  #architect-character {
+    overflow: visible;
+  }
+
+  #architect-character .character-arm,
+  #architect-character .character-eyes,
+  #architect-character .character-body {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  #architect-character .character-arm {
+    transform-origin: 15% 15%;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  #architect-character.is-waving .character-arm,
+  #architect-character .character-arm.is-waving {
+    animation: character-wave 700ms ease-in-out infinite alternate;
+  }
+
+  #architect-character.is-pointing .character-arm,
+  #architect-character .character-arm.is-pointing {
+    transform: rotate(-35deg);
+  }
+
+  #architect-character.is-excited .character-body,
+  #architect-character .character-body.is-excited {
+    animation: character-bounce 600ms var(--ease-in-out) infinite alternate;
+  }
+
+  #architect-character.is-excited .character-eyes,
+  #architect-character .character-eyes.is-excited {
+    animation: character-eyes 600ms ease-in-out infinite alternate;
+  }
+
+  @keyframes character-wave {
+    from { transform: rotate(-20deg); }
+    to { transform: rotate(25deg); }
+  }
+
+  @keyframes character-bounce {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  @keyframes character-eyes {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(.65); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

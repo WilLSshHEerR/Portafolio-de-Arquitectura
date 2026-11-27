@@ -1,0 +1,50 @@
+/* Paleta industrial: piedra, carbón y señalización ámbar. */
+:root {
+  color-scheme: light;
+  --color-bg: #f1f0eb;
+  --color-surface: #e3e1d9;
+  --color-surface-raised: #faf9f5;
+  --color-ink: #202321;
+  --color-muted: #545951;
+  --color-line: #b9bcb2;
+  --color-accent: #805000;
+  --color-accent-solid: #e9b33f;
+  --color-accent-hover: #f6c95d;
+  --color-on-accent: #1c211d;
+  --color-inverse: #f7f6f1;
+  --color-overlay: rgba(17, 20, 19, .84);
+  --color-focus: #805000;
+  --font-display: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Helvetica Neue', Arial, sans-serif;
+  --font-size-small: .75rem;
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+  --content-width: 90rem;
+  --section-space: clamp(5rem, 10vw, 10rem);
+  --header-height: 5rem;
+  --radius-sm: 0;
+  --radius-pill: 0;
+  --shadow-soft: 0 1.25rem 3.75rem rgba(20, 24, 21, .14);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --duration-fast: 180ms;
+  --duration-base: 350ms;
+  --duration-slow: 800ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #1b1f1d;
+  --color-surface: #282d29;
+  --color-surface-raised: #303631;
+  --color-ink: #f2f1e9;
+  --color-muted: #c1c5ba;
+  --color-line: #596159;
+  --color-accent: #f2c45c;
+  --color-accent-solid: #e9b33f;
+  --color-accent-hover: #f6c95d;
+  --color-on-accent: #1c211d;
+  --color-inverse: #1b1f1d;
+  --color-overlay: rgba(7, 10, 8, .9);
+  --color-focus: #f2c45c;
+  --shadow-soft: 0 1.25rem 3.75rem rgba(0, 0, 0, .25);
+}

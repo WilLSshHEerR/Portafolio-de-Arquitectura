@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alejandro Moreno | Construcción y obra civil de ejemplo</title>
+  <meta name="description" content="Portafolio ficticio de Alejandro Moreno, arquitecto de ejemplo enfocado en construcción, carreteras, pavimentos y supervisión de obra.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Alejandro Moreno | Construcción y obra civil de ejemplo">
+  <meta property="og:description" content="Proyectos ficticios de carreteras, pavimentos, obra civil y supervisión de obra.">
+  <!-- Ejemplo: sustituir por una imagen propia y añadir og:url cuando exista una URL pública. -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta property="og:image:alt" content="Imagen de muestra de una obra en construcción">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/animaciones.css">
+  <style>
+    /* Las fuentes del diseño sobrescriben el token existente, con fallbacks locales. */
+    :root { --font-display: 'Cormorant Garamond', Georgia, serif; --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; }
+    /* El contenido permanece visible si no se carga el controlador de animaciones. */
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(2rem); }
+    .js .reveal.is-visible, .js .is-visible .reveal { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+    .project-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+    .skip-link { position: absolute; z-index: 200; top: .5rem; left: .5rem; padding: .5rem 1rem; background: var(--color-bg); color: var(--color-ink); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
+    .example-note { color: var(--color-muted); font-size: .85rem; }
+    @media (min-width: 64rem) { .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+  <noscript><style>
+    .nav-toggle, .theme-toggle, .carousel-controls, #project-filters, #contact-form button { display: none; }
+    .nav .nav-links { position: static; display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; border: 0; box-shadow: none; }
+    .header-inner { flex-wrap: wrap; padding-block: 1rem; }
+    .reveal { opacity: 1; transform: none; }
+  </style></noscript>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/modal.js"></script>
+  <script defer src="js/tema.js" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/personaje.js" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/animaciones.js" onload="document.documentElement.classList.add('js')" onerror="this.dataset.missing='true'"></script>
+  <script defer src="js/main.js" onerror="this.dataset.missing='true'"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#inicio" aria-label="Alejandro Moreno, ir al inicio">Alejandro Moreno<span aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">☰</button>
+        <ul id="site-nav" class="nav-links">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false" title="Cambiar tema">◐</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Todos los nombres, cifras, textos e imágenes de este portafolio son ejemplos. -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Alejandro Moreno · Arquitecto de ejemplo</p>
+          <h1 class="hero-title" id="hero-title">Construir caminos con <em>propósito.</em></h1>
+          <p class="hero-description">Una muestra ficticia de proyectos de construcción, carreteras y pavimentos, desde la planificación hasta la entrega.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
+            <a class="button button--outline" href="#contacto">Hablemos</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <figure>
+            <div class="hero-image"><img id="hero-image" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=85" alt="Imagen de muestra de una obra en construcción" width="1200" height="1500" fetchpriority="high" decoding="async"></div>
+            <figcaption class="hero-image-caption">01 / Construcción en marcha · Imagen de ejemplo</figcaption>
+          </figure>
+          <div class="hero-character" id="character-mount" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="hero-bottom"><a class="scroll-cue" href="#sobre-mi">Descubrir más</a><span>Construcción · Carreteras · Pavimentos</span></div>
+    </section>
+
+    <section class="section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="section-head reveal">
+        <span class="section-number" aria-hidden="true">01 / 06</span>
+        <div class="section-heading"><span class="section-label">Sobre mí</span><h2 class="section-title" id="about-title">Construir con <em>criterio.</em></h2></div>
+        <p class="section-intro">Una presentación de ejemplo centrada en los desafíos de la construcción y la infraestructura.</p>
+      </div>
+      <div class="about-grid">
+        <figure class="about-image reveal"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=80" alt="Imagen de muestra de una obra en construcción" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+        <div class="about-copy reveal">
+          <p>Soy Alejandro Moreno, arquitecto de ejemplo. Este portafolio ficticio presenta un enfoque en construcción, carreteras, pisos y pavimentos.</p>
+          <p>La planificación, la coordinación de equipos y el seguimiento de materiales y procesos ayudan a organizar cada etapa de una obra, en colaboración con los especialistas correspondientes.</p>
+          <p class="example-note">Identidad y perfil ficticios; no representan credenciales ni trayectoria reales.</p>
+          <div class="stats" aria-label="Cifras ilustrativas">
+            <div class="stat"><span class="stat-number" data-count="4">4</span><span>Etapas ilustrativas*</span></div>
+            <div class="stat"><span class="stat-number" data-count="6">6</span><span>Proyectos ficticios*</span></div>
+            <div class="stat"><span class="stat-number" data-count="4">4</span><span>Áreas de ejemplo*</span></div>
+          </div>
+          <p class="example-note">* Cifras ficticias; no representan una trayectoria real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-head reveal">
+        <span class="section-number" aria-hidden="true">02 / 06</span>
+        <div class="section-heading"><span class="section-label">Selección de obra</span><h2 class="section-title" id="projects-title">Proyectos con <em>propósito.</em></h2></div>
+        <p class="section-intro">Casos ficticios para ilustrar trabajos de infraestructura y seguimiento de obra.</p>
+      </div>
+      <div class="filters" id="project-filters" role="group" aria-label="Filtrar proyectos por categoría">
+        <button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filter-btn" type="button" data-filter="carreteras" aria-pressed="false">Carreteras</button>
+        <button class="filter-btn" type="button" data-filter="pavimentos" aria-pressed="false">Pavimentos</button>
+        <button class="filter-btn" type="button" data-filter="obra-civil" aria-pressed="false">Obra civil</button>
+        <button class="filter-btn" type="button" data-filter="supervision" aria-pressed="false">Supervisión</button>
+      </div>
+      <p id="project-count" class="example-note" aria-live="polite">Proyectos de ejemplo</p>
+      <div id="project-grid" class="project-grid"></div>
+      <noscript><p>Activa JavaScript para explorar los proyectos y sus galerías.</p></noscript>
+    </section>
+
+    <section class="section" id="servicios" aria-labelledby="services-title">
+      <div class="section-head reveal">
+        <span class="section-number" aria-hidden="true">03 / 06</span>
+        <div class="section-heading"><span class="section-label">Servicios</span><h2 class="section-title" id="services-title">Del terreno a la <em>obra.</em></h2></div>
+        <p class="section-intro">Áreas de trabajo ilustrativas, adaptables al alcance y los requisitos de cada proyecto.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal"><span class="section-number">01</span><h3>Planificación de obra</h3><p>Revisión de necesidades, planos, alcance y secuencia de trabajo junto al equipo técnico.</p></article>
+        <article class="service-card reveal"><span class="section-number">02</span><h3>Carreteras y pavimentos</h3><p>Coordinación de actividades para caminos, pisos y superficies pavimentadas, según el diseño del proyecto.</p></article>
+        <article class="service-card reveal"><span class="section-number">03</span><h3>Supervisión de obra</h3><p>Seguimiento de avances, materiales y observaciones de calidad y seguridad durante la ejecución.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="proceso" aria-labelledby="process-title">
+      <div class="section-head reveal">
+        <span class="section-number" aria-hidden="true">04 / 06</span>
+        <div class="section-heading"><span class="section-label">Proceso</span><h2 class="section-title" id="process-title">Cuatro etapas de <em>construcción.</em></h2></div>
+        <p class="section-intro">Secuencia orientativa: cada obra requiere estudios, permisos y soluciones acordes con sus condiciones.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-step reveal"><span class="section-number">01 / Diagnóstico</span><h3>Levantamiento y planificación</h3><p>Revisar el terreno, los niveles, las necesidades y los estudios disponibles; definir alcance, planos, permisos y programa con el equipo técnico.</p></article>
+        <article class="process-step reveal"><span class="section-number">02 / Terreno</span><h3>Preparación del terreno</h3><p>Delimitar y señalizar el área; realizar limpieza, movimiento de tierras y compactación conforme al diseño y las condiciones del sitio.</p></article>
+        <article class="process-step reveal"><span class="section-number">03 / Construcción</span><h3>Ejecución de carreteras y pavimentos</h3><p>Coordinar drenaje, capas de base y colocación del pavimento o piso especificado, con controles de materiales y compactación según proyecto.</p></article>
+        <article class="process-step reveal"><span class="section-number">04 / Cierre</span><h3>Supervisión y entrega</h3><p>Registrar avances y ensayos, revisar acabados y pendientes, atender observaciones y entregar la documentación acordada.</p></article>
+      </div>
+    </section>
+
+    <section class="testimonial-section" id="testimonios" aria-labelledby="testimonials-title">
+      <div class="section">
+        <div class="section-head reveal"><span class="section-number" aria-hidden="true">05 / 06</span><div class="section-heading"><span class="section-label">Testimonios</span><h2 class="section-title" id="testimonials-title">Historias <em>compartidas.</em></h2></div><p class="section-intro">Comentarios ficticios para ilustrar esta sección.</p></div>
+        <div class="testimonial-wrap reveal" aria-live="polite" aria-atomic="true">
+          <blockquote><p class="testimonial-quote" id="testimonial-quote">La planificación permitió coordinar las etapas del camino y dar seguimiento a los avances.</p></blockquote>
+          <p class="testimonial-author" id="testimonial-author">Mariana R. · Testimonio ficticio</p>
+          <p id="testimonial-role">Cliente de proyecto carretero · Ejemplo</p>
+          <div class="carousel-controls"><button id="testimonial-prev" type="button" aria-label="Testimonio anterior">←</button><button id="testimonial-next" type="button" aria-label="Testimonio siguiente">→</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto" aria-labelledby="contact-title">
+      <div class="section-head reveal"><span class="section-number" aria-hidden="true">06 / 06</span><div class="section-heading"><span class="section-label">Contacto</span><h2 class="section-title" id="contact-title">Hablemos de tu <em>proyecto.</em></h2></div><p class="section-intro">Formulario de demostración: el contacto todavía no está configurado.</p></div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="contact-email">Correo electrónico</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field"><label for="contact-message">Tu mensaje</label><textarea id="contact-message" name="message" rows="6" required></textarea></div>
+            <p class="example-note">Contacto no configurado: este formulario no envía mensajes. No introduzcas datos personales en esta demostración.</p>
+            <button class="button button--primary" type="submit" disabled>Preparar mensaje <span aria-hidden="true">↗</span></button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <noscript><p>El formulario requiere JavaScript y el contacto aún no está configurado.</p></noscript>
+        </div>
+        <div class="contact-info reveal">
+          <address><p>Ciudad de México, México · Ubicación de ejemplo</p><p><a href="mailto:hola@example.com">hola@example.com</a> · Correo de ejemplo</p></address>
+          <div class="map-wrap"><iframe src="https://maps.google.com/maps?q=Ciudad%20de%20M%C3%A9xico&amp;output=embed" title="Mapa de ejemplo del centro de Ciudad de México" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <ul class="social-links" aria-label="Enlaces de ejemplo">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance ↗</a></li>
+            <li><a href="https://wa.me/5210000000000" target="_blank" rel="noopener noreferrer">WhatsApp de ejemplo ↗</a></li>
+          </ul>
+          <p class="example-note">Redes, número y mapa de muestra: sustituir antes de publicar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="logo" href="#inicio">Alejandro Moreno<span aria-hidden="true">.</span></a><p>© <span id="current-year">2026</span> Alejandro Moreno · Portafolio de ejemplo</p><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+  <dialog id="project-dialog" class="dialog" aria-label="Detalle del proyecto">
+    <div class="dialog-inner"><button class="dialog-close" type="button" data-close-project aria-label="Cerrar proyecto">×</button><div id="project-dialog-content"></div></div>
+  </dialog>
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Imagen ampliada del proyecto">
+    <button class="lightbox-close" type="button" data-close-lightbox aria-label="Cerrar imagen ampliada">×</button>
+    <figure><img id="lightbox-image" class="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+    <div class="lightbox-controls"><button type="button" data-lightbox-prev aria-label="Imagen anterior">←</button><button type="button" data-lightbox-next aria-label="Imagen siguiente">→</button></div>
+  </dialog>
+
+  <script>
+    /* Funcionalidad provisional solo para los archivos opcionales que falten. */
+    document.addEventListener('DOMContentLoaded', function () {
+      function missing(path) { var script = document.querySelector('script[src="' + path + '"]'); return script && script.dataset.missing === 'true'; }
+      if (missing('js/main.js')) {
+        var toggle = document.getElementById('nav-toggle');
+        var nav = toggle.closest('.nav');
+        function closeMenu() { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); }
+        toggle.addEventListener('click', function () { var open = nav.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); });
+        document.getElementById('site-nav').addEventListener('click', function (event) { if (event.target.closest('a')) closeMenu(); });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); toggle.focus(); } });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        var examples = [
+          ['La planificación permitió coordinar las etapas del camino y dar seguimiento a los avances.', 'Mariana R. · Testimonio ficticio', 'Cliente de proyecto carretero · Ejemplo'],
+          ['El seguimiento de las capas y los acabados ayudó a ordenar la ejecución del pavimento.', 'Daniel C. · Testimonio ficticio', 'Cliente de pavimentos · Ejemplo'],
+          ['Los registros de obra facilitaron la revisión de pendientes antes de la entrega.', 'Andrea P. · Testimonio ficticio', 'Colaboradora de obra civil · Ejemplo']
+        ];
+        var current = 0;
+        function showTestimonial(step) { current = (current + step + examples.length) % examples.length; document.getElementById('testimonial-quote').textContent = examples[current][0]; document.getElementById('testimonial-author').textContent = examples[current][1]; document.getElementById('testimonial-role').textContent = examples[current][2]; }
+        document.getElementById('testimonial-prev').addEventListener('click', function () { showTestimonial(-1); });
+        document.getElementById('testimonial-next').addEventListener('click', function () { showTestimonial(1); });
+      }
+      if (missing('js/tema.js')) {
+        var themeButton = document.getElementById('theme-toggle');
+        var savedTheme = null;
+        try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (error) { /* Almacenamiento no disponible. */ }
+        var dark = savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        function applyTheme() { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); themeButton.setAttribute('aria-pressed', String(dark)); themeButton.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); }
+        applyTheme();
+        themeButton.addEventListener('click', function () { dark = !dark; applyTheme(); try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (error) { /* La preferencia solo durará esta sesión. */ } });
+      }
+      if (missing('js/animaciones.js')) {
+        var progress = document.getElementById('scroll-progress');
+        function updateProgress() { var height = document.documentElement.scrollHeight - window.innerHeight; progress.style.setProperty('--scroll-progress', height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0); }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+      }
+    });
+  </script>
+</body>
+</html>
