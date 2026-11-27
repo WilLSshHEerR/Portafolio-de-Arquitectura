@@ -31,7 +31,7 @@
 
     function label(value) {
       var text = String(value || '');
-      if (text === 'obra-civil') return 'Obra civil';
+      if (text === 'estructuras-metalicas') return 'Estructuras metálicas';
       if (text === 'supervision') return 'Supervisión';
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
@@ -65,9 +65,25 @@
     function createCard(project) {
       var card = element('button', 'project-card');
       card.type = 'button';
-      card.setAttribute('aria-label', 'Ver proyecto: ' + (project.titulo || 'Sin título'));
+      card.setAttribute('aria-label', 'Ver línea de trabajo: ' + (project.titulo || 'Sin título'));
       var visual = element('div', 'project-image');
-      if (project.portada) visual.appendChild(image(project.portada, '', true));
+      if (project.portada) {
+        visual.appendChild(image(project.portada, '', true));
+      } else {
+        var previewVideo = (Array.isArray(project.videos) ? project.videos : []).find(function (video) {
+          return validVideoSource(video);
+        });
+        if (previewVideo) {
+          var preview = element('video', 'project-video-preview');
+          preview.src = validVideoSource(previewVideo);
+          preview.muted = true;
+          preview.playsInline = true;
+          preview.preload = 'metadata';
+          preview.setAttribute('aria-hidden', 'true');
+          preview.tabIndex = -1;
+          visual.appendChild(preview);
+        }
+      }
       var info = element('div', 'project-info');
       info.appendChild(element('span', 'project-category', label(project.categoria)));
       info.appendChild(element('h3', 'project-title', project.titulo || 'Sin título'));
@@ -93,12 +109,12 @@
       if (grid) {
         grid.replaceChildren();
         visible.forEach(function (project) { grid.appendChild(createCard(project)); });
-        if (!visible.length) grid.appendChild(element('p', '', 'No hay proyectos en esta categoría.'));
+        if (!visible.length) grid.appendChild(element('p', '', 'No hay líneas de trabajo en esta categoría.'));
       }
       if (count) {
         count.setAttribute('aria-live', 'polite');
         count.setAttribute('aria-atomic', 'true');
-        count.textContent = visible.length + (visible.length === 1 ? ' proyecto' : ' proyectos');
+        count.textContent = visible.length + (visible.length === 1 ? ' línea de trabajo' : ' líneas de trabajo');
       }
       if (filters) {
         filters.querySelectorAll('button[data-filter]').forEach(function (button) {
@@ -114,6 +130,23 @@
       var item = element('div');
       item.appendChild(element('strong', '', name + ': '));
       item.appendChild(document.createTextNode(String(value)));
+      container.appendChild(item);
+    }
+
+    function addLocation(container, project) {
+      if (!project.ubicacion) return;
+      var item = element('div');
+      item.appendChild(element('strong', '', 'Ubicación: '));
+      if (project.ubicacionUrl) {
+        var link = element('a', '', project.ubicacion);
+        link.href = project.ubicacionUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent += ' ↗';
+        item.appendChild(link);
+      } else {
+        item.appendChild(document.createTextNode(String(project.ubicacion)));
+      }
       container.appendChild(item);
     }
 
@@ -180,9 +213,11 @@
       });
       projectContent.replaceChildren();
 
-      var hero = element('div', 'modal-hero');
-      if (project.portada) hero.appendChild(image(project.portada, 'Imagen de portada de ' + (project.titulo || 'proyecto'), false));
-      projectContent.appendChild(hero);
+      if (project.portada) {
+        var hero = element('div', 'modal-hero');
+        hero.appendChild(image(project.portada, 'Imagen referencial de ' + (project.titulo || 'la línea de trabajo'), false));
+        projectContent.appendChild(hero);
+      }
 
       var content = element('div', 'modal-content');
       content.appendChild(element('p', 'project-category', label(project.categoria)));
@@ -194,26 +229,29 @@
 
       var meta = element('div', 'modal-meta');
       addMeta(meta, 'Año', project.anio);
-      addMeta(meta, 'Ubicación', project.ubicacion);
+      addLocation(meta, project);
       addMeta(meta, 'Superficie', project.superficie);
       addMeta(meta, 'Rol', project.rol);
+      addMeta(meta, 'Cliente', project.cliente);
+      addMeta(meta, 'Resistencia', project.resistencia);
       content.appendChild(meta);
 
-      var gallerySection = element('section');
-      gallerySection.appendChild(element('h3', '', 'Galería'));
-      var galleryGrid = element('div', 'modal-gallery');
-      gallery.forEach(function (item, index) {
-        var button = element('button', 'gallery-button');
-        button.type = 'button';
-        button.setAttribute('aria-label', 'Ampliar ' + (item.alt || 'imagen ' + (index + 1)));
-        button.appendChild(image(item.src, item.alt || '', true));
-        if (item.tipo) button.appendChild(element('span', '', label(item.tipo)));
-        button.addEventListener('click', function () { openLightbox(index, button); });
-        galleryGrid.appendChild(button);
-      });
-      if (!gallery.length) galleryGrid.appendChild(element('p', '', 'No hay imágenes disponibles.'));
-      gallerySection.appendChild(galleryGrid);
-      content.appendChild(gallerySection);
+      if (gallery.length) {
+        var gallerySection = element('section');
+        gallerySection.appendChild(element('h3', '', 'Imágenes de referencia'));
+        var galleryGrid = element('div', 'modal-gallery');
+        gallery.forEach(function (item, index) {
+          var button = element('button', 'gallery-button');
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Ampliar ' + (item.alt || 'imagen ' + (index + 1)));
+          button.appendChild(image(item.src, item.alt || '', true));
+          if (item.tipo) button.appendChild(element('span', '', label(item.tipo)));
+          button.addEventListener('click', function () { openLightbox(index, button); });
+          galleryGrid.appendChild(button);
+        });
+        gallerySection.appendChild(galleryGrid);
+        content.appendChild(gallerySection);
+      }
       addVideos(content, project.videos);
       projectContent.appendChild(content);
       projectDialog.showModal();
