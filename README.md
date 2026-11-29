@@ -1,6 +1,6 @@
-# Portafolio de construcción · Rafel Domínguez
+# Portafolio de construcción · AC Constructora
 
-Portafolio profesional en español de Rafel Domínguez, enfocado en construcción, carreteras, pisos y pavimentos. Las líneas de trabajo describen capacidades y servicios, no obras ejecutadas. Las fotografías de Unsplash son referenciales y pueden sustituirse por material propio autorizado. Los datos de contacto y la documentación de proyectos aún deben incorporarse.
+Sitio corporativo en español de AC Constructora (Acciones y Servicios para la Construcción S.A. de C.V.), enfocado en construcción, carreteras, pisos y pavimentos. Las líneas de trabajo describen capacidades y servicios, no obras ejecutadas. Las fotografías de Unsplash son referenciales y pueden sustituirse por material propio autorizado. Los datos de contacto y la documentación de proyectos aún deben incorporarse.
 
 El proceso ilustra cuatro etapas: levantamiento y planificación, preparación del terreno, ejecución de carreteras y pavimentos, y supervisión y entrega. Es una guía general, no sustituye los estudios, permisos, especificaciones ni la intervención de los profesionales que requiera cada obra.
 
